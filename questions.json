@@ -1,0 +1,302 @@
+[
+ {
+  "text": "Bir ürünü satın almadan önce gerçekten ihtiyacınız olup olmadığını nasıl değerlendirirsiniz?",
+  "options": [
+   {
+    "key": "A",
+    "text": "İhtiyaçtan çok indirim veya anlık isteğim etkili olur.",
+    "score": 1
+   },
+   {
+    "key": "B",
+    "text": "Önce gerçekten ihtiyaç olup olmadığını ve evde benzerinin bulunup bulunmadığını kontrol ederim.",
+    "score": 4
+   },
+   {
+    "key": "C",
+    "text": "Almadan önce biraz bekler, kararımı yeniden değerlendiririm.",
+    "score": 2
+   },
+   {
+    "key": "D",
+    "text": "İhtiyacımı değerlendirmeden, beğenirsem ya da fırsat görürsem alırım.",
+    "score": 0
+   },
+   {
+    "key": "E",
+    "text": "İhtiyaç olup olmadığını ve ürünü ne sıklıkla kullanacağımı düşünürüm.",
+    "score": 3
+   }
+  ]
+ },
+ {
+  "text": "Bir ürün seçerken aşağıdakilerden hangisi kararınızı en çok etkiler?",
+  "options": [
+   {
+    "key": "A",
+    "text": "Fiyatının ve bütçeme uygunluğunun öne çıkması.",
+    "score": 1
+   },
+   {
+    "key": "B",
+    "text": "Dayanıklı, tamir edilebilir ve uzun ömürlü olması.",
+    "score": 4
+   },
+   {
+    "key": "C",
+    "text": "Çevresel etkisi net olmasa da üretim veya ham madde bilgisinin güvenilir olması.",
+    "score": 3
+   },
+   {
+    "key": "D",
+    "text": "Çevresel etkisinden önce markasına, görünüşüne veya popülerliğine bakarım.",
+    "score": 0
+   },
+   {
+    "key": "E",
+    "text": "Ambalajının az olması ya da geri dönüştürülebilir olması.",
+    "score": 2
+   }
+  ]
+ },
+ {
+  "text": "Bir ürün etiketinde çevreye veya üretime dair bilgiyle karşılaştığınızda nasıl davranırsınız?",
+  "options": [
+   {
+    "key": "A",
+    "text": "Çevreyle ilgili bir ibareyi fark ederim ama ayrıntısını okumam.",
+    "score": 1
+   },
+   {
+    "key": "B",
+    "text": "Etiketteki bilgileri okur, seçimimde dikkate alırım.",
+    "score": 3
+   },
+   {
+    "key": "C",
+    "text": "Bu tür bilgileri genellikle fark etmem.",
+    "score": 0
+   },
+   {
+    "key": "D",
+    "text": "Bilginin ne anlama geldiğini kontrol eder, benzer ürünlerle karşılaştırırım.",
+    "score": 4
+   },
+   {
+    "key": "E",
+    "text": "İlgimi çekerse okurum ama çoğunlukla kararımı değiştirmez.",
+    "score": 2
+   }
+  ]
+ },
+ {
+  "text": "Benzer özellikteki ürünlerden birinin geri dönüştürülmüş ham madde oranı daha yüksek ve fiyatı daha pahalı. Bütçeniz elverdiğinde ne yaparsınız?",
+  "options": [
+   {
+    "key": "A",
+    "text": "Geri dönüştürülmüş içerik tercihimde etkili olmaz.",
+    "score": 0
+   },
+   {
+    "key": "B",
+    "text": "Fiyat farkı küçükse tercih ederim.",
+    "score": 3
+   },
+   {
+    "key": "C",
+    "text": "Bütçem elverdiği sürece, fiyatı daha yüksek olsa da tercih ederim.",
+    "score": 4
+   },
+   {
+    "key": "D",
+    "text": "Önce fiyat farkını, geri dönüştürülmüş içerik oranını ve diğer özellikleri karşılaştırırım.",
+    "score": 2
+   },
+   {
+    "key": "E",
+    "text": "Yalnızca benzer fiyatlıysa tercih ederim.",
+    "score": 1
+   }
+  ]
+ },
+ {
+  "text": "Bozulan bir eşyanız olduğunda genellikle nasıl davranırsınız?",
+  "options": [
+   {
+    "key": "A",
+    "text": "Tamir seçeneğini bazen araştırırım; çoğunlukla yenisini alırım.",
+    "score": 2
+   },
+   {
+    "key": "B",
+    "text": "Önce kendim tamir etmeyi veya tamir ettirmeyi denerim.",
+    "score": 4
+   },
+   {
+    "key": "C",
+    "text": "Tamir ya da yeniden kullanım seçeneğini düşünmeden atar, yenisini alırım.",
+    "score": 0
+   },
+   {
+    "key": "D",
+    "text": "Tamir mümkün değilse başka amaçla kullanma, parça olarak değerlendirme veya başkasına verme seçeneğine bakarım.",
+    "score": 3
+   },
+   {
+    "key": "E",
+    "text": "Genellikle yenisini alırım; yalnızca çok değerliyse tamir ettiririm.",
+    "score": 1
+   }
+  ]
+ },
+ {
+  "text": "Tek kullanımlık ürünlerle tekrar kullanılabilir seçenekler arasında seçim yaparken hangisi size daha yakın?",
+  "options": [
+   {
+    "key": "A",
+    "text": "Tekrar kullanılabilir seçeneği çoğu zaman kullanırım; ancak yanımda yoksa tek kullanımlığa yönelirim.",
+    "score": 3
+   },
+   {
+    "key": "B",
+    "text": "Tek kullanımlık seçenekler genellikle daha kolay geldiği için onları tercih ederim.",
+    "score": 1
+   },
+   {
+    "key": "C",
+    "text": "Tekrar kullanılabilir seçeneği tercih eder, mümkün olduğunda yanımda bulundururum.",
+    "score": 4
+   },
+   {
+    "key": "D",
+    "text": "Tekrar kullanılabilir seçeneği nadiren düşünürüm.",
+    "score": 0
+   },
+   {
+    "key": "E",
+    "text": "Duruma ve kolaylığına göre bazen birini, bazen diğerini seçerim.",
+    "score": 2
+   }
+  ]
+ },
+ {
+  "text": "Evde yiyeceklerin israf olmasını önlemek için genellikle nasıl davranırsınız?",
+  "options": [
+   {
+    "key": "A",
+    "text": "Artan yemekleri veya yenilebilir gıdaları bazen değerlendiririm.",
+    "score": 2
+   },
+   {
+    "key": "B",
+    "text": "Alışverişimi ve yemekleri planlar, gıdaları uygun saklar ve artanları değerlendiririm.",
+    "score": 4
+   },
+   {
+    "key": "C",
+    "text": "Yenilebilir gıdaların çöpe gitmesini önlemeye yönelik düzenli bir alışkanlığım yok.",
+    "score": 0
+   },
+   {
+    "key": "D",
+    "text": "Artanları çoğu zaman değerlendiririm ve gıdaları bozulmadan tüketmeye çalışırım.",
+    "score": 3
+   },
+   {
+    "key": "E",
+    "text": "Bazen fazla aldığımı veya bazı gıdaların bozulduğunu fark ederim; alışverişimi her zaman planlamam.",
+    "score": 1
+   }
+  ]
+ },
+ {
+  "text": "Bulunduğunuz yerde atıkları ayrı toplama imkânı varsa nasıl davranırsınız?",
+  "options": [
+   {
+    "key": "A",
+    "text": "Tanıdığım atık türlerini çoğu zaman ayırırım.",
+    "score": 3
+   },
+   {
+    "key": "B",
+    "text": "Yalnızca ayrı toplama kutusu kolayca ulaşabileceğim yerdeyse kullanırım.",
+    "score": 1
+   },
+   {
+    "key": "C",
+    "text": "Yerel kuralları kontrol eder, kabul edilen atıkları düzenli olarak ayırırım.",
+    "score": 4
+   },
+   {
+    "key": "D",
+    "text": "Atıkları ayırmam.",
+    "score": 0
+   },
+   {
+    "key": "E",
+    "text": "Bazı atık türlerini ayırmaya çalışırım ama bunu düzenli yapmam.",
+    "score": 2
+   }
+  ]
+ },
+ {
+  "text": "Kısa mesafeli yolculuklarda yürümek, bisiklet veya toplu taşıma kullanmak mümkün olduğunda hangisi size daha yakın?",
+  "options": [
+   {
+    "key": "A",
+    "text": "Bu seçenekler mümkün olsa da genellikle özel araç kullanırım.",
+    "score": 1
+   },
+   {
+    "key": "B",
+    "text": "Çoğu zaman yürür, bisiklete biner veya toplu taşımayı kullanırım.",
+    "score": 4
+   },
+   {
+    "key": "C",
+    "text": "Uygun olduğunda bu seçenekleri tercih ederim; ancak bunu düzenli yapmam.",
+    "score": 3
+   },
+   {
+    "key": "D",
+    "text": "Kısa mesafelerde de genellikle özel araç kullanırım.",
+    "score": 0
+   },
+   {
+    "key": "E",
+    "text": "Koşullara göre değişir; bazen yürür veya toplu taşıma kullanırım.",
+    "score": 2
+   }
+  ]
+ },
+ {
+  "text": "Evde kullanmadığınız ışık ve elektrikli cihazların gereksiz çalışmasını önlemek için genellikle ne yaparsınız?",
+  "options": [
+   {
+    "key": "A",
+    "text": "Bazen kapatırım ama bunu düzenli yapmam.",
+    "score": 2
+   },
+   {
+    "key": "B",
+    "text": "Kullanmadığım ışık ve cihazları kapatmayı alışkanlık haline getirdim.",
+    "score": 4
+   },
+   {
+    "key": "C",
+    "text": "Çoğu zaman kapatırım; ara sıra unuturum.",
+    "score": 3
+   },
+   {
+    "key": "D",
+    "text": "Kullanmadığım cihazların açık kalıp kalmadığına pek dikkat etmem.",
+    "score": 0
+   },
+   {
+    "key": "E",
+    "text": "Duruma göre değişir; bazen kapatırım, bazen açık bırakırım.",
+    "score": 1
+   }
+  ]
+ }
+]
