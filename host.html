@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunucu ekranı | Rotary Sürdürülebilirlik Atölyesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="h-body">
+<div class="h-wrap">
+  <div class="h-top">
+    <div class="h-brand"><i></i> Rotary Sürdürülebilirlik Atölyesi</div>
+    <div class="h-count" id="topCount"></div>
+  </div>
+  <div id="view" style="flex:1;display:flex;flex-direction:column"></div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+(function () {
+  var socket = io();
+  var view = document.getElementById('view');
+  var topCount = document.getElementById('topCount');
+  var TK = 'rotary-atolye-host';
+  var state = null;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function getToken() { try { return localStorage.getItem(TK) || ''; } catch (e) { return ''; } }
+  function setToken(t) { try { localStorage.setItem(TK, t); } catch (e) {} }
+
+  function showLogin(msg) {
+    topCount.textContent = '';
+    view.textContent = '';
+    var box = el('div', 'login');
+    box.appendChild(el('h1', '', 'Sunucu girişi'));
+    box.appendChild(el('p', '', 'Atölyeyi başlatmak için sunucu şifresini girin.'));
+    var f = el('label', 'field'); f.appendChild(el('span', '', 'Şifre'));
+    var pw = el('input'); pw.type = 'password'; pw.autocomplete = 'current-password'; f.appendChild(pw);
+    var btn = el('button', 'btn', 'Oturumu aç');
+    var err = el('p', 'err', msg || '');
+    box.appendChild(f); box.appendChild(btn); box.appendChild(err);
+    view.appendChild(box);
+    function go() {
+      btn.disabled = true; err.textContent = '';
+      socket.emit('host:auth', { password: pw.value, origin: location.origin }, function (r) {
+        btn.disabled = false;
+        if (r.error) { err.textContent = r.error; return; }
+        setToken(r.hostToken);
+      });
+    }
+    btn.addEventListener('click', go);
+    pw.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    pw.focus();
+  }
+
+  function download(type) {
+    socket.emit('host:export', type, function (r) {
+      var blob = new Blob([r.csv], { type: 'text/csv;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = r.filename;
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+  }
+
+  function render(s) {
+    state = s;
+    topCount.textContent = s.players.length + ' katılımcı';
+    if (s.phase === 'lobby') return renderLobby(s);
+    if (s.phase === 'finished') return renderFinished(s);
+    renderQuestion(s);
+  }
+
+  function renderLobby(s) {
+    view.textContent = '';
+    var g = el('div', 'lobby');
+    var card = el('div', 'qr-card');
+    var img = el('img'); img.src = s.qr; img.alt = 'Katılım QR kodu'; card.appendChild(img);
+    card.appendChild(el('div', 'code-label', 'Ya da adrese girip bu kodu yazın'));
+    card.appendChild(el('div', 'code', s.code));
+    card.appendChild(el('div', 'url', s.joinUrl.replace(/\?kod=.*/, '')));
+    var r = el('div', 'lobby-r');
+    r.appendChild(el('h1', '', 'Telefonunuzun kamerasıyla QR kodu okutun'));
+    r.appendChild(el('p', 'lead', 'Bir takma ad seçin ve katılın. Katılanlar aşağıda görünür.'));
+    var chips = el('div', 'chips');
+    s.players.forEach(function (p) { chips.appendChild(el('span', 'chip' + (p.connected ? '' : ' off'), p.name)); });
+    r.appendChild(chips);
+    var start = el('button', 'h-btn', 'Soruları başlat');
+    start.disabled = s.players.length === 0;
+    start.addEventListener('click', function () { socket.emit('host:start'); });
+    r.appendChild(start);
+    g.appendChild(card); g.appendChild(r);
+    view.appendChild(g);
+  }
+
+  function renderQuestion(s) {
+    var q = s.question, reveal = s.phase === 'reveal';
+    view.textContent = '';
+    var wrap = el('div', 'h-qwrap');
+    var meta = el('div', 'h-meta');
+    meta.appendChild(el('span', '', 'Soru ' + (q.index + 1) + ' / ' + q.total));
+    var pr = el('div', 'h-prog'); var b = el('b'); b.style.width = ((q.index + (reveal ? 1 : 0)) / q.total * 100) + '%'; pr.appendChild(b); meta.appendChild(pr);
+    wrap.appendChild(meta);
+    wrap.appendChild(el('h1', 'h-q', q.text));
+    var grid = el('div', 'h-opts');
+    q.options.forEach(function (o) {
+      var c = el('div', 'h-opt');
+      c.appendChild(el('span', 'L', o.key));
+      var body = el('div', 'body');
+      body.appendChild(el('div', '', o.text));
+      if (reveal && s.dist) {
+        var n = s.dist.counts[o.key] || 0, tot = s.dist.answered || 0, pct = tot ? Math.round(n / tot * 100) : 0;
+        body.appendChild(el('div', 'n', n + ' kişi (%' + pct + ')'));
+        var f = el('div', 'fill'); f.style.width = pct + '%'; c.appendChild(f);
+      }
+      c.appendChild(body);
+      grid.appendChild(c);
+    });
+    wrap.appendChild(grid);
+    var foot = el('div', 'h-foot');
+    var online = s.players.filter(function (p) { return p.connected; }).length;
+    if (reveal) {
+      foot.appendChild(el('div', 'h-ans', s.dist.answered + ' kişi yanıtladı'));
+      var next = el('button', 'h-btn', s.qIndex + 1 < s.total ? 'Sonraki soru' : 'Sonuçları göster');
+      next.addEventListener('click', function () { socket.emit('host:next'); });
+      foot.appendChild(next);
+    } else {
+      foot.appendChild(el('div', 'h-ans', s.answeredCount + ' / ' + s.players.length + ' yanıt geldi'));
+      var rv = el('button', 'h-btn', 'Yanıtları göster');
+      rv.addEventListener('click', function () { socket.emit('host:reveal'); });
+      foot.appendChild(rv);
+    }
+    wrap.appendChild(foot);
+    view.appendChild(wrap);
+  }
+
+  function renderFinished(s) {
+    var res = s.results;
+    view.textContent = '';
+    var g = el('div', 'results');
+    var card = el('div', 'index-card');
+    card.appendChild(el('div', 'lab', 'Topluluk sürdürülebilirlik endeksi'));
+    var big = el('div', 'big', res.index === null ? '–' : String(res.index).replace('.', ','));
+    if (res.index !== null) big.appendChild(el('small', '', ' / 100'));
+    card.appendChild(big);
+    card.appendChild(el('div', 'sub', res.included + ' kişinin yanıtına dayanıyor (10 soruyu da yanıtlayan). Toplam katılımcı: ' + res.participants + '. Bu değer katılımcıların kendi bildirimlerine dayanan bir atölye özetidir.'));
+    var r = el('div');
+    r.appendChild(el('h2', 'pq-h', 'Soru bazında ortalama puan (0–4)'));
+    res.perQuestion.forEach(function (p) {
+      var row = el('div', 'pq');
+      row.appendChild(el('div', '', 'S' + (p.index + 1)));
+      var bar = el('div', 'bar'); var f = el('b'); f.style.width = ((p.mean || 0) / 4 * 100) + '%'; bar.appendChild(f);
+      row.appendChild(bar);
+      row.appendChild(el('div', '', p.mean === null ? '–' : String(p.mean).replace('.', ',')));
+      r.appendChild(row);
+    });
+    var dl = el('div', 'dl');
+    var b1 = el('button', 'h-btn', 'Yanıtları indir (CSV)'); b1.addEventListener('click', function () { download('responses'); });
+    var b2 = el('button', 'h-btn ghost', 'Özeti indir (CSV)'); b2.addEventListener('click', function () { download('summary'); });
+    var b3 = el('button', 'h-btn ghost', 'Yeni oturum'); b3.addEventListener('click', function () {
+      if (confirm('Yeni oturum açılırsa bu oturumun verileri silinir. Dosyaları indirdiniz mi?')) socket.emit('host:new', null, function (r) { if (r && r.hostToken) setToken(r.hostToken); });
+    });
+    dl.appendChild(b1); dl.appendChild(b2); dl.appendChild(b3);
+    r.appendChild(dl);
+    g.appendChild(card); g.appendChild(r);
+    view.appendChild(g);
+  }
+
+  socket.on('state', function (s) { if (s.role === 'host') render(s); });
+  socket.on('connect', function () {
+    var t = getToken();
+    if (!t) { showLogin(''); return; }
+    socket.emit('host:auth', { hostToken: t, origin: location.origin }, function (r) {
+      if (r.error) showLogin('');
+    });
+  });
+})();
+</script>
+</body>
+</html>

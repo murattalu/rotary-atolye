@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotary Sürdürülebilirlik Atölyesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="p-wrap">
+  <div class="p-brand"><i></i> Rotary Sürdürülebilirlik Atölyesi</div>
+  <div id="view"></div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+(function () {
+  var socket = io();
+  var view = document.getElementById('view');
+  var KEY = 'rotary-atolye';
+  var joined = false;
+  var lastState = null;
+
+  function saved() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function center(title, text, pulse) {
+    view.textContent = '';
+    var c = el('div', 'center-msg');
+    if (pulse) c.appendChild(el('div', 'pulse'));
+    c.appendChild(el('h2', '', title));
+    if (text) c.appendChild(el('p', '', text));
+    view.appendChild(c);
+  }
+
+  function showJoin(prefillCode, message) {
+    joined = false;
+    view.textContent = '';
+    view.appendChild(el('h1', 'p-title', 'Atölyeye katıl'));
+    view.appendChild(el('p', 'p-sub', 'Ekrandaki kodu yazın ve kendinize bir takma ad seçin. Gerçek adınızı yazmanız gerekmez.'));
+    var form = el('div');
+    var f1 = el('label', 'field'); f1.appendChild(el('span', '', 'Katılım kodu'));
+    var code = el('input'); code.inputMode = 'numeric'; code.maxLength = 4; code.autocomplete = 'off'; code.value = prefillCode || '';
+    f1.appendChild(code);
+    var f2 = el('label', 'field'); f2.appendChild(el('span', '', 'Takma ad'));
+    var name = el('input'); name.maxLength = 20; name.autocomplete = 'off';
+    f2.appendChild(name);
+    var btn = el('button', 'btn', 'Katıl');
+    var err = el('p', 'err', message || '');
+    form.appendChild(f1); form.appendChild(f2); form.appendChild(btn); form.appendChild(err);
+    view.appendChild(form);
+    function submit() {
+      err.textContent = '';
+      btn.disabled = true;
+      socket.emit('player:join', { code: code.value, name: name.value }, function (r) {
+        btn.disabled = false;
+        if (r.error) { err.textContent = r.error; return; }
+        save({ code: code.value.trim(), token: r.token });
+        joined = true;
+      });
+    }
+    btn.addEventListener('click', submit);
+    name.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+    (prefillCode ? name : code).focus();
+  }
+
+  function render(s) {
+    lastState = s;
+    if (s.phase === 'lobby') {
+      center('Hoş geldiniz, ' + s.name, 'Soruların başlamasını bekliyoruz. Şu an ' + s.playerCount + ' kişi katıldı.', true);
+    } else if (s.phase === 'question' || s.phase === 'reveal') {
+      renderQuestion(s);
+    } else if (s.phase === 'finished') {
+      center('Teşekkürler, ' + s.name, 'Atölyeye katıldığınız için teşekkür ederiz. Sonuçlar ekranda.');
+    }
+  }
+
+  function renderQuestion(s) {
+    var q = s.question, reveal = s.phase === 'reveal';
+    view.textContent = '';
+    view.appendChild(el('div', 'q-meta', 'Soru ' + (q.index + 1) + ' / ' + q.total));
+    var pr = el('div', 'q-progress'); var b = el('b'); b.style.width = ((q.index + (reveal ? 1 : 0)) / q.total * 100) + '%'; pr.appendChild(b);
+    view.appendChild(pr);
+    view.appendChild(el('h1', 'q-text', q.text));
+    var list = el('div', 'opts');
+    q.options.forEach(function (o) {
+      var btn = el('button', 'opt' + (s.myAnswer === o.key ? ' mine' : ''));
+      btn.type = 'button';
+      btn.appendChild(el('span', 'L', o.key));
+      var body = el('span', 'body');
+      body.appendChild(el('span', '', o.text));
+      if (reveal && s.dist) {
+        var n = s.dist.counts[o.key] || 0, tot = s.dist.answered || 0;
+        var pct = tot ? Math.round(n / tot * 100) : 0;
+        var bar = el('div', 'bar'); var f = el('b'); f.style.width = pct + '%'; bar.appendChild(f);
+        body.appendChild(bar);
+        body.appendChild(el('div', 'pct', '%' + pct + ' (' + n + ' kişi)'));
+      }
+      btn.appendChild(body);
+      if (reveal || s.myAnswer) btn.disabled = true;
+      else btn.addEventListener('click', function () { socket.emit('player:answer', { key: o.key }); });
+      list.appendChild(btn);
+    });
+    view.appendChild(list);
+    var note = '';
+    if (reveal) note = s.myAnswer ? 'Sarı çerçeve sizin seçiminiz. Sıradaki soruyu bekleyin.' : 'Bu soruya yanıt vermediniz. Sıradaki soruyu bekleyin.';
+    else if (s.myAnswer) note = 'Yanıtınız alındı. Diğerlerini bekliyoruz.';
+    if (note) view.appendChild(el('p', 'note', note));
+  }
+
+  socket.on('state', function (s) { if (s.role === 'player') { joined = true; render(s); } });
+  socket.on('session-ended', function () { clear(); joined = false; showJoin('', 'Bu oturum sona erdi. Yeni oturum için kodu yazın.'); });
+
+  // Bağlanınca: kayıtlı jeton varsa sessizce geri dön, yoksa formu göster
+  function start() {
+    var params = new URLSearchParams(location.search);
+    var urlCode = (params.get('kod') || '').trim();
+    var sv = saved();
+    if (sv && sv.token && (!urlCode || urlCode === sv.code)) {
+      socket.emit('player:join', { code: sv.code, token: sv.token }, function (r) {
+        if (r.error) { if (r.reset) clear(); showJoin(urlCode, ''); }
+        else joined = true;
+      });
+    } else {
+      showJoin(urlCode, '');
+    }
+  }
+  var first = true;
+  socket.on('connect', function () {
+    if (first) { first = false; start(); return; }
+    // Bağlantı koptuktan sonra yeniden bağlandı
+    var sv = saved();
+    if (sv && joined) socket.emit('player:join', { code: sv.code, token: sv.token }, function (r) { if (r && r.error) { clear(); showJoin('', 'Oturum bulunamadı. Kodu yeniden yazın.'); } });
+  });
+})();
+</script>
+</body>
+</html>
