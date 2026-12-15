@@ -99,7 +99,7 @@
    },
    {
     "key": "B",
-    "text": "Fiyat farkı küçükse tercih ederim.",
+    "text": "Biraz daha pahalı olsa da tercih ederim.",
     "score": 3
    },
    {
@@ -114,13 +114,13 @@
    },
    {
     "key": "E",
-    "text": "Yalnızca benzer fiyatlıysa tercih ederim.",
+    "text": "Yalnızca fiyatı aynıysa veya daha düşükse tercih ederim.",
     "score": 1
    }
   ]
  },
  {
-  "text": "Bozulan bir eşyanız olduğunda genellikle nasıl davranırsınız?",
+  "text": "Bir eşyanız bozulduğunda genellikle ilk ne yaparsınız?",
   "options": [
    {
     "key": "A",
@@ -139,7 +139,7 @@
    },
    {
     "key": "D",
-    "text": "Tamir mümkün değilse başka amaçla kullanma, parça olarak değerlendirme veya başkasına verme seçeneğine bakarım.",
+    "text": "Genellikle tamiri araştırmadan, eşyayı başka bir amaçla kullanmanın veya parçalarını değerlendirmenin yolunu ararım.",
     "score": 3
    },
    {
@@ -150,7 +150,7 @@
   ]
  },
  {
-  "text": "Tek kullanımlık ürünlerle tekrar kullanılabilir seçenekler arasında seçim yaparken hangisi size daha yakın?",
+  "text": "Tek kullanımlık bir ürün yerine tekrar kullanılabilir bir alternatifi ne sıklıkla kullanırsınız?",
   "options": [
    {
     "key": "A",
@@ -240,7 +240,7 @@
   ]
  },
  {
-  "text": "Kısa mesafeli yolculuklarda yürümek, bisiklet veya toplu taşıma kullanmak mümkün olduğunda hangisi size daha yakın?",
+  "text": "Kısa mesafeli yolculuklarda, yürümek, bisiklete binmek veya toplu taşıma kullanmak sizin için mümkün olduğunda bu seçeneklerden birini ne sıklıkla tercih edersiniz?",
   "options": [
    {
     "key": "A",
@@ -259,7 +259,7 @@
    },
    {
     "key": "D",
-    "text": "Kısa mesafelerde de genellikle özel araç kullanırım.",
+    "text": "Kısa mesafelerde dahi özel araç kullanırım.",
     "score": 0
    },
    {
@@ -294,7 +294,7 @@
    },
    {
     "key": "E",
-    "text": "Duruma göre değişir; bazen kapatırım, bazen açık bırakırım.",
+    "text": "Nadiren kapatırım.",
     "score": 1
    }
   ]
